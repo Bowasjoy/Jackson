@@ -1,0 +1,6 @@
+{
+  "name": "Royal Burgundy & Antique Gold Wedding Invitation",
+  "description": "Mobile-first interactive wedding invitation prototype featuring an animated golden envelope reveal and scroll-scrubbed interlocking SVG wedding rings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

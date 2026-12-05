@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+:root {
+  --theme-primary: #123D2D;
+  --theme-primary-mid: #184C38;
+  --theme-primary-deep: #0B281D;
+  --theme-primary-shadow: #071B12;
+  --theme-primary-highlight: #2B6D52;
+  --theme-heading-ink: #1D4B37;
+  --theme-tint-soft: #E7F3EB;
+  --theme-gold: #C9AD68;
+  --theme-gold-light: #E6CE8C;
+  --theme-gold-highlight: #F6E6B4;
+  --theme-gold-dark: #947430;
+  --theme-ivory: #FAF6E9;
+  --theme-ivory-soft: #FFFDF7;
+  --theme-parchment: #F2EAD7;
+  --theme-border-subtle: #DFD2B8;
+  --theme-body-ink: #3D352C;
+  --theme-muted-ink: #6C593F;
+  --theme-on-primary-text: #FFF9EF;
+  --theme-botanical-light: #A8B79B;
+  --theme-botanical-mid: #788B64;
+  --theme-botanical-dark: #4E6842;
+  --theme-shadow-rgb: 12, 42, 29;
+  --theme-panel-mid-rgb: 24, 76, 56;
+  --theme-panel-dark-rgb: 11, 40, 29;
+}
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-ornament: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-ivory: #F9F6ED;
+  --color-ivory-soft: #FFF9EF;
+  --color-parchment: #F3EBDD;
+  --color-emerald-deep: #123D2B;
+  --color-emerald-royal: #17452F;
+  --color-emerald-ink: #214A34;
+  --color-sage: #A8B79B;
+  --color-olive: #788B64;
+  --color-foliage: #557747;
+  --color-gold-antique: #C5A45D;
+  --color-gold-metallic: #D5AF52;
+  --color-gold-champagne: #E6CE8C;
+  --color-gold-highlight: #F5E3AD;
+  --color-gold-dark: #98752F;
+  --color-charcoal: #40382F;
+  --color-charcoal-soft: #705C43;
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-ivory);
+    color: var(--theme-body-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    transition: background-color 320ms ease, color 260ms ease;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--theme-ivory);
+    color: var(--theme-body-ink);
+    overflow-x: clip;
+    transition: background-color 320ms ease, color 260ms ease;
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-ornament {
+  font-family: var(--font-ornament);
+}
+
+.ivory-parchment-section {
+  background-color: var(--theme-ivory);
+  background-image:
+    radial-gradient(
+      ellipse 88% 72% at 50% 42%,
+      var(--theme-ivory-soft) 0%,
+      var(--theme-ivory) 58%,
+      var(--theme-parchment) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 102, 74, 0.014) 0px,
+      rgba(120, 102, 74, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(197, 164, 93, 0.014) 0px,
+      rgba(197, 164, 93, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  transition: background-color 320ms ease, color 260ms ease;
+}
+
+.emerald-paper-panel {
+  background-color: var(--theme-primary);
+  background-image:
+    radial-gradient(
+      ellipse 90% 80% at 50% 46%,
+      rgba(var(--theme-panel-mid-rgb), 0.72) 0%,
+      var(--theme-primary) 56%,
+      rgba(var(--theme-panel-dark-rgb), 0.99) 100%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 249, 228, 0.022) 0px,
+      rgba(255, 249, 228, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(6, 22, 15, 0.12) 0px,
+      rgba(6, 22, 15, 0.12) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  transition: background-color 320ms ease;
+}
+
+.emerald-plaque-surface {
+  background:
+    radial-gradient(
+      ellipse 85% 75% at 50% 30%,
+      var(--theme-primary) 0%,
+      var(--theme-primary-mid) 58%,
+      var(--theme-primary-deep) 100%
+    );
+  box-shadow:
+    0 12px 24px -6px rgba(var(--theme-shadow-rgb), 0.28),
+    0 4px 10px rgba(75, 58, 32, 0.14),
+    inset 0 1px 0 rgba(255, 248, 224, 0.32),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.34);
+  transition: background 320ms ease, box-shadow 320ms ease;
+}
+
+.emerald-pill-btn {
+  background: linear-gradient(
+    180deg,
+    var(--theme-primary) 0%,
+    var(--theme-primary-mid) 54%,
+    var(--theme-primary-deep) 100%
+  );
+  border: 1px solid var(--theme-gold);
+  color: var(--theme-on-primary-text);
+  box-shadow:
+    0 8px 20px -6px rgba(var(--theme-shadow-rgb), 0.34),
+    0 2px 6px rgba(75, 58, 32, 0.16),
+    inset 0 1px 0 rgba(255, 248, 224, 0.32);
+  transition: background 260ms ease, border-color 260ms ease, box-shadow 260ms ease, transform 150ms ease;
+}
+
+.emerald-pill-btn:hover {
+  background: linear-gradient(
+    180deg,
+    var(--theme-primary-highlight) 0%,
+    var(--theme-primary) 54%,
+    var(--theme-primary-mid) 100%
+  );
+  border-color: var(--theme-gold-light);
+}
+
+.envelope-perspective {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes petalFloat {
+  0% {
+    transform: translateY(-10px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translateY(380px) translateX(22px) rotate(140deg);
+    opacity: 0;
+  }
+}
